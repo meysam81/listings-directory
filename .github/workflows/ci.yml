@@ -41,11 +41,20 @@ jobs:
   build-pr:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    # The workflow's permissions plus pull-requests, which Docker Scout needs to comment.
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+      pull-requests: write
+      security-events: write
     steps:
       - name: Build docker
         uses: meysam81/build-docker@4702dd58cc9a0c0499fbdfe1e1bf8c23d4bc7c8c # main
         with:
           cosign: true
+          dockerhub-username: ${{ secrets.DOCKERHUB_USERNAME }}
+          dockerhub-password: ${{ secrets.DOCKERHUB_PASSWORD }}
           image-name: ghcr.io/${{ github.repository }}
           kubescape: true
           scout-comment-pr: true
