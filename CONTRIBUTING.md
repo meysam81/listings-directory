@@ -1,20 +1,5 @@
 # Contributing to Listings Directory
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-
-- [Contributing to Listings Directory](#contributing-to-listings-directory)
-  - [Getting Started](#getting-started)
-  - [How to Contribute](#how-to-contribute)
-    - [Reporting Issues](#reporting-issues)
-    - [Code Contributions](#code-contributions)
-    - [Writing Documentation](#writing-documentation)
-    - [Suggesting Features](#suggesting-features)
-  - [Code of Conduct](#code-of-conduct)
-  - [Additional Resources](#additional-resources)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
-
 Thank you for your interest in contributing to the Listings Directory project! We welcome contributions of all kinds, including bug fixes, new features, documentation improvements, and more.
 
 ## Getting Started
@@ -33,19 +18,35 @@ Thank you for your interest in contributing to the Listings Directory project! W
 
 3. **Set Up the Development Environment**
 
-   - Make sure you have the following tools installed:
-     - bun, npm or yarn
-   - Install project dependencies:
+   - Install [bun](https://bun.sh/), then the project dependencies:
      ```bash
      bun install
      ```
 
 4. **Run the Project Locally**
+   - The page needs a `listings.json`. Put one in `public/` (do not commit it; the
+     [README](README.md#quick-start) has an example):
+     ```bash
+     cp /path/to/listings.json public/listings.json
+     ```
    - Start the development server:
      ```bash
      bun run dev
      ```
-   - Open your browser and navigate to `http://localhost:8080`.
+   - Open your browser and navigate to `http://localhost:8080`. Set `PORT` to use another port.
+   - To try the container image instead: `docker build -t listings-directory .`, then run it as
+     the README describes.
+
+### Project layout
+
+| Path                  | What it is                                                          |
+| --------------------- | ------------------------------------------------------------------- |
+| `index.html`          | The single page                                                     |
+| `src/index.js`        | All behaviour: loads `/listings.json`, tabs, sorting, dark mode     |
+| `src/style.css`       | Tailwind CSS entry point                                            |
+| `public/`             | Static files copied as they are (default icon, favicon)             |
+| `Dockerfile`          | Builds with Bun, serves `dist/` with static-web-server on port 8080 |
+| `docs/`, `mkdocs.yml` | The documentation site, built with mkdocs and published to Pages    |
 
 ## How to Contribute
 
@@ -68,13 +69,10 @@ If you encounter any bugs or have suggestions for improvements, please open an i
 
 3. **Lint and Test Your Code**
 
-   - Run linters to ensure your code adheres to the project's style guidelines:
+   - Run the linters (the project has no test suite):
      ```bash
-     bun run lint
-     ```
-   - If tests are available, run them before submitting your changes:
-     ```bash
-     bun test
+     bun run lint     # eslint only
+     just lint        # every pre-commit hook
      ```
 
 4. **Submit a Pull Request**
@@ -86,16 +84,13 @@ If you encounter any bugs or have suggestions for improvements, please open an i
 
 ### Writing Documentation
 
-- Help improve the documentation by submitting edits to the `README.md` or creating new files for detailed guides.
+- Help improve the documentation by submitting edits to the `README.md` or the pages in `docs/`.
+- Preview the docs site with `pip install -r requirements.txt` and then `just mkdocs`.
 - Use clear and simple language, and include code examples where applicable.
 
 ### Suggesting Features
 
-- Use the [Discussions section](https://github.com/meysam81/listings-directory/discussions) to propose new ideas or enhancements.
-
-## Code of Conduct
-
-By participating in this project, you agree to abide by the [Code of Conduct](https://github.com/meysam81/listings-directory/blob/main/CODE_OF_CONDUCT.md).
+- Open an [issue](https://github.com/meysam81/listings-directory/issues) to propose new ideas or enhancements.
 
 ## Additional Resources
 
