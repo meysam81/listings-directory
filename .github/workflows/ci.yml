@@ -107,9 +107,6 @@ jobs:
           ref: ${{ needs.release-please.outputs.tag_name }}
 
   build-docs:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       attestations: write
@@ -145,10 +142,24 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
-          name: build-${{ github.ref_name }}-${{ github.run_id }}
+          name: build-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: site
+
+  # Deploys from its own job: in the job that uploads the artifact,
+  # deploy-pages can list the run's artifacts before the fresh upload is
+  # visible and fail with "No artifacts named ... were found".
+  pages:
+    needs: build-docs
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         name: Deploy to GitHub Pages
         uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5
         with:
-          artifact_name: build-${{ github.ref_name }}-${{ github.run_id }}
+          artifact_name: build-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
