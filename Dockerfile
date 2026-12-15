@@ -6,7 +6,7 @@ COPY . .
 RUN bun install && \
     bun run build
 
-FROM ghcr.io/static-web-server/static-web-server:2@sha256:ccf2d666ffe5f8ef2ec96bc40f07757605998c04b78f7d8fdb98a584dd4f5717 AS prod
+FROM ghcr.io/static-web-server/static-web-server:2@sha256:9816c7236b4ff2b591f0866870943efd56887803bf6fd4e7d7195790933b58d9 AS prod
 
 ENV \
     SERVER_COMPRESSION_LEVEL=fastest \
