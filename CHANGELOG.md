@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.5](https://github.com/meysam81/listings-directory/compare/v1.3.4...v1.3.5) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps-security:** move pymdown-extensions to v13 and recompile the lock ([#51](https://github.com/meysam81/listings-directory/issues/51)) ([8f7612f](https://github.com/meysam81/listings-directory/commit/8f7612f00ab825c3d8b6b1ac3aca7790484beba7))
+* **deps-security:** update dependency filelock to v4.3.0 [security] ([#43](https://github.com/meysam81/listings-directory/issues/43)) ([c6e1649](https://github.com/meysam81/listings-directory/commit/c6e1649d1ddc66f515b6f76a0278a48be9706d86))
+
 ## [1.3.4](https://github.com/meysam81/listings-directory/compare/v1.3.3...v1.3.4) (2026-06-19)
 
 
