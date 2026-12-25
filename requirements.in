@@ -6,4 +6,4 @@ mkdocs-glightbox<1
 mkdocs-material[imaging]<10
 mkdocs-minify-plugin<1
 mkdocs-rss-plugin<2
-pymdown-extensions<12
+pymdown-extensions<15
