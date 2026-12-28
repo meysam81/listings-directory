@@ -68,7 +68,7 @@ repos:
         stages: [commit-msg]
         additional_dependencies: ["@commitlint/config-conventional@21.3.0"]
   - repo: https://github.com/eslint/eslint
-    rev: e369c141c215a3a2a981bad443c3c0199bc6c0a5 # frozen: v10.16.0
+    rev: 730fb46b00b2ab6dc1b977b685972d8b6389950a # frozen: v10.17.0
     hooks:
       - id: eslint
         args:
